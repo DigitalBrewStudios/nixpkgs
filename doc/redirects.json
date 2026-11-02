@@ -269,6 +269,30 @@
   "modules-generic-meta-maintainers": [
     "index.html#modules-generic-meta-maintainers"
   ],
+  "modular-configurations": [
+    "index.html#modular-configurations"
+  ],
+  "modular-configurations-introduction": [
+    "index.html#modular-configurations-introduction"
+  ],
+  "modular-configurations-configuration": [
+    "index.html#modular-configurations-configuration"
+  ],
+  "modular-configurations-process": [
+    "index.html#modular-configurations-process"
+  ],
+  "modular-configurations-wrappers": [
+    "index.html#modular-configurations-wrappers"
+  ],
+  "modular-configurations-service": [
+    "index.html#modular-configurations-service"
+  ],
+  "modular-configurations-services": [
+    "index.html#modular-configurations-services"
+  ],
+  "modular-configurations-configuration-usage": [
+    "index.html#modular-configurations-configuration-usage"
+  ],
   "neovim": [
     "index.html#neovim"
   ],
