@@ -376,7 +376,7 @@ stdenv.mkDerivation (finalAttrs: {
       ericson2314
       lovesegfault
     ];
-    platforms = lib.platforms.unix;
+    platforms = lib.platforms.unix ++ lib.platforms.windows;
 
     # INFO: Give binutils a lower priority than gcc-wrapper to prevent a
     # collision due to the ld/as wrappers/symlinks in the latter.

@@ -213,7 +213,7 @@ in
   );
 
   # Test some cross builds on various mingw-w64 platforms
-  crossMingw32 = mapTestOnCross systems.examples.mingw-msvcrt-i686 windowsCommon;
+  cross-mingw-msvcrt-i686 = mapTestOnCross systems.examples.mingw-msvcrt-i686 windowsCommon;
   cross-mingw-msvcrt-x86_64 = mapTestOnCross systems.examples.mingw-msvcrt-x86_64 windowsCommon;
   cross-mingw-ucrt-x86_64 = mapTestOnCross systems.examples.mingw-ucrt-x86_64 windowsCommon;
   cross-mingw-ucrt-x86_64-llvm = mapTestOnCross systems.examples.mingw-ucrt-x86_64-llvm windowsCommon;
@@ -304,6 +304,7 @@ in
       linuxTools = import ../stdenv/linux/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
       freebsdTools = import ../stdenv/freebsd/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
       cygwinTools = import ../stdenv/cygwin/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
+      mingwTools = import ../stdenv/windows/make-bootstrap-tools-cross.nix { system = "x86_64-linux"; };
       linuxMeta = {
         maintainers = [ ];
       };
@@ -312,6 +313,9 @@ in
       };
       cygwinMeta = {
         maintainers = [ maintainers.corngood ];
+      };
+      windowsMeta = {
+        maintainers = [ maintainers.eveeifyeve ];
       };
       mkBootstrapToolsJob =
         meta: drv:
@@ -341,8 +345,11 @@ in
       cygwin = mapAttrsRecursiveCond (as: !isDerivation as) (
         name: mkBootstrapToolsJob cygwinMeta
       ) cygwinTools;
+      mingw = mapAttrsRecursiveCond (as: !isDerivation as) (
+        name: mkBootstrapToolsJob windowsMeta
+      ) mingwTools;
     in
-    linux // freebsd // cygwin;
+    linux // freebsd // cygwin // mingw;
 
   # Cross-built nixStatic for platforms for enabled-but-unsupported platforms
   mips64el-nixCrossStatic = mapTestOnCross systems.examples.mips64el-linux-gnuabi64 nixCrossStatic;

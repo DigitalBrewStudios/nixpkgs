@@ -69,6 +69,10 @@ let
       pkgs_i686_freebsd = packageSet' { system = "i686-freebsd"; };
       pkgs_i686_cygwin = packageSet' { system = "i686-cygwin"; };
       pkgs_x86_64_cygwin = packageSet' { system = "x86_64-cygwin"; };
+      pkgs_mingw-msvcrt-i686 = packageSet' { system = "mingw-msvcrt-i686"; };
+      pkgs_mingw-msvcrt-x86_64 = packageSet' { system = "mingw-msvcrt-x86_64"; };
+      pkgs_mingw-ucrt-x86_64 = packageSet' { system = "mingw-ucrt-x86_64"; };
+      pkgs_mingw-ucrt-aarch64 = packageSet' { system = "mingw-ucrt-aarch64"; };
 
     in
     system:
@@ -94,6 +98,14 @@ let
       pkgs_i686_cygwin
     else if system == "x86_64-cygwin" then
       pkgs_x86_64_cygwin
+    else if system == "mingw-msvcrt-i686" then
+      pkgs_mingw-msvcrt-i686
+    else if system == "mingw-msvcrt-x86_64" then
+      pkgs_mingw-msvcrt-x86_64
+    else if system == "mingw-ucrt-x86_64" then
+      pkgs_mingw-ucrt-x86_64
+    else if system == "mingw-ucrt-aarch64" then
+      pkgs_mingw-ucrt-aarch64
     else
       abort "unsupported system type: ${system}";
 
